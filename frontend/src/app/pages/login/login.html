@@ -1,0 +1,42 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 text-center mb-1">Control de Químicos</h1>
+        <p class="text-center text-muted mb-4">Lavandería SRH</p>
+
+        @if (error()) {
+          <div class="alert alert-danger">{{ error() }}</div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="ingresar()">
+          <div class="mb-3">
+            <label class="form-label" for="username">Usuario</label>
+            <input id="username" class="form-control" formControlName="username" maxlength="30"
+                   autocomplete="username" [class.is-invalid]="invalido('username')">
+            <div class="invalid-feedback">Ingrese su usuario</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">Contraseña</label>
+            <input id="password" type="password" class="form-control" formControlName="password" maxlength="50"
+                   autocomplete="current-password" [class.is-invalid]="invalido('password')">
+            <div class="invalid-feedback">Ingrese su contraseña</div>
+          </div>
+          <button type="submit" class="btn btn-success w-100" [disabled]="cargando()">Ingresar</button>
+        </form>
+
+        <hr class="my-4">
+        <p class="small text-muted mb-2">Usuarios de prueba. Un clic para ingresar directo.</p>
+        <div class="d-grid gap-2">
+          @for (u of usuariosPrueba; track u.username) {
+            <button type="button" class="btn btn-outline-success text-start" [disabled]="cargando()"
+                    (click)="entrarComo(u)">
+              <span class="fw-semibold">{{ u.rol }}</span>
+              <span class="small d-block text-muted">Usuario: {{ u.username }} / Clave: {{ u.password }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

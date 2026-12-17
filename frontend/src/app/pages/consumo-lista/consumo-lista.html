@@ -1,0 +1,84 @@
+<h1 class="h3 mb-3">Consumos por turno</h1>
+
+@if (porEliminar(); as x) {
+  <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2">
+    <span class="me-auto">¿Eliminar el consumo de {{ x.kg | number: '1.1-1' }} kg de {{ x.quimico }}? El stock se devuelve.</span>
+    <button type="button" class="btn btn-danger btn-sm" (click)="eliminar()">Sí, eliminar</button>
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="porEliminar.set(null)">No</button>
+  </div>
+}
+@if (mensaje()) {
+  <div class="alert alert-success">{{ mensaje() }}</div>
+}
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<div class="row g-2 mb-3">
+  <div class="col-auto">
+    <select class="form-select" [(ngModel)]="idQuimico">
+      <option [ngValue]="null">Todos los químicos</option>
+      @for (q of quimicos(); track q.idQuimico) {
+        <option [ngValue]="q.idQuimico">{{ q.nombre }}</option>
+      }
+    </select>
+  </div>
+  <div class="col-auto"><button class="btn btn-secondary" (click)="listar()">Filtrar</button></div>
+</div>
+
+<table class="table table-striped table-hover align-middle bg-white">
+  <thead class="table-dark">
+    <tr>
+      <th>Código</th>
+      <th>Fecha</th>
+      <th>Turno</th>
+      <th>Químico</th>
+      <th>Operario</th>
+      <th>DNI</th>
+      <th class="text-end">Kg usados</th>
+      @if (sesion.tieneRol('PLANTA', 'SISTEMAS')) {
+        <th>Acciones</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (c of visibles(); track c.idConsumo) {
+      <tr>
+        <td class="text-nowrap fw-semibold">{{ c.idConsumo | codigo: 'CON' }}</td>
+        <td>{{ c.fechaHora | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ nombreTurno(c.turno) }}</td>
+        <td>{{ c.quimico }}</td>
+        <td>{{ c.operario }}</td>
+        <td>{{ c.dni }}</td>
+        <td class="text-end">
+          @if (idEnEdicion() === c.idConsumo) {
+            <input type="number" min="0.1" step="0.1" class="form-control form-control-sm text-end ms-auto"
+                   style="width: 110px" [(ngModel)]="kgCorregido">
+          } @else {
+            {{ c.kg | number: '1.1-1' }}
+          }
+        </td>
+        @if (sesion.tieneRol('PLANTA', 'SISTEMAS')) {
+          <td class="text-nowrap">
+            @if (idEnEdicion() === c.idConsumo) {
+              <button class="btn btn-sm btn-success" (click)="guardar(c)">Guardar</button>
+              <button class="btn btn-sm btn-secondary ms-1" (click)="cancelar()">Cancelar</button>
+            } @else {
+              <button class="btn btn-sm btn-warning" (click)="editar(c)">Corregir</button>
+              <button class="btn btn-sm btn-danger ms-1" (click)="porEliminar.set(c)">Eliminar</button>
+            }
+          </td>
+        }
+      </tr>
+    } @empty {
+      <tr><td colspan="8" class="text-center text-muted">No hay consumos registrados</td></tr>
+    }
+  </tbody>
+</table>
+
+<div class="d-flex align-items-center gap-3">
+  <span class="text-muted">Se muestran {{ visibles().length }} de los últimos {{ consumos().length }} consumos. Para ver otros, filtre por químico</span>
+  @if (visibles().length < consumos().length) {
+    <button type="button" class="btn btn-outline-success btn-sm" (click)="verMas()">Ver más</button>
+  }
+</div>

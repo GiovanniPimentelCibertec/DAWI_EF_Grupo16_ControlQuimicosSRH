@@ -1,0 +1,188 @@
+<h1 class="h3 mb-1">Panel de químicos</h1>
+<p class="text-muted">Consumo e ingresos de los últimos 30 días</p>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <button type="button" class="nav-link" [class.active]="vista() === 'tanques'" (click)="vista.set('tanques')">Tanques</button>
+  </li>
+  <li class="nav-item">
+    <button type="button" class="nav-link" [class.active]="vista() === 'cobertura'" (click)="vista.set('cobertura')">Cobertura</button>
+  </li>
+  <li class="nav-item">
+    <button type="button" class="nav-link" [class.active]="vista() === 'detalle'" (click)="vista.set('detalle')">Detalle</button>
+  </li>
+</ul>
+
+@if (quimicos().length === 0) {
+  <div class="alert alert-secondary">No hay químicos registrados</div>
+}
+
+@if (vista() === 'tanques') {
+  <div class="row g-3 mb-4">
+    @for (q of quimicos(); track q.idQuimico) {
+      <div class="col-sm-6 col-xl-3">
+        <div class="card h-100 shadow-sm text-center tanque" [class]="q.estado">
+          <div class="card-body">
+            <div class="small text-muted">{{ q.codigo }}</div>
+            <h2 class="h6 mb-0">{{ q.nombre }}</h2>
+            <div class="tanque-vaso">
+              <div class="tanque-liquido" [style.height.%]="altura(q.stockKg, q)"></div>
+              <div class="tanque-marca" [style.bottom.%]="altura(q.stockMinimoKg, q)"><span>mínimo</span></div>
+              <div class="tanque-marca derecha" [style.bottom.%]="altura(q.puntoPedidoKg, q)"><span>pedir</span></div>
+            </div>
+            <div class="numero-grande">{{ q.stockKg | number: '1.1-1' }} kg</div>
+            <div class="text-muted mb-2">{{ q.stockGalones | number: '1.1-1' }} galones</div>
+            <div><span class="semaforo" [class]="q.estado"></span>{{ textoEstado(q.estado) }}</div>
+            <div class="text-muted">
+              @if (q.diasCobertura !== null) {
+                Alcanza para {{ q.diasCobertura | number: '1.0-0' }} días
+              } @else {
+                Sin consumo en 30 días
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+@if (vista() === 'cobertura' && quimicos().length > 0) {
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+        <label for="plazo" class="form-label mb-0">Plazo del proveedor</label>
+        <input id="plazo" type="range" class="form-range cobertura-plazo" min="1" max="30" [value]="plazo()" (input)="cambiarPlazo($event)" />
+        <strong>{{ plazo() }} días</strong>
+        @if (plazoPrueba() !== null) {
+          <button type="button" class="btn btn-sm btn-outline-secondary" (click)="plazoPrueba.set(null)">Volver al plazo real</button>
+        }
+      </div>
+      <div class="cobertura-eje">
+        @for (d of marcasDias(); track $index) {
+          <span [style.left.%]="anchoDias(d)">{{ d }}</span>
+        }
+      </div>
+      @for (q of quimicos(); track q.idQuimico) {
+        <div class="cobertura-fila" [class]="estadoConPlazo(q)">
+          <div>
+            <div class="fw-semibold">{{ q.nombre }}</div>
+            <div class="small text-muted">{{ q.stockKg | number: '1.1-1' }} kg, gasta {{ q.consumoDiarioKg | number: '1.1-1' }} kg por día</div>
+          </div>
+          <div class="cobertura-pista">
+            @if (q.diasCobertura !== null) {
+              <div class="cobertura-barra" [style.width.%]="anchoDias(q.diasCobertura)">{{ q.diasCobertura | number: '1.0-0' }} días</div>
+            } @else {
+              <div class="cobertura-vacia">Sin consumo en 30 días</div>
+            }
+            <div class="cobertura-linea" [style.left.%]="anchoDias(plazo())"></div>
+          </div>
+          <div class="small"><span class="semaforo" [class]="estadoConPlazo(q)"></span>{{ textoEstado(estadoConPlazo(q)) }}</div>
+        </div>
+      }
+      <p class="text-muted small mt-3 mb-0">
+        La línea negra marca el plazo del proveedor. Si la barra no pasa la línea, el químico se acaba antes de que llegue el pedido.
+        @if (plazoPrueba() !== null) {
+          Se está probando con {{ plazo() }} días. El plazo registrado es de {{ plazoReal() }} días.
+        }
+      </p>
+    </div>
+  </div>
+}
+
+@if (vista() === 'detalle') {
+  <div class="row g-3 mb-4">
+    @for (q of quimicos(); track q.idQuimico) {
+      <div class="col-md-6 col-xl-3">
+        <div class="card h-100 shadow-sm tarjeta-quimico" [class]="q.estado">
+          <div class="card-body">
+            <div class="small text-muted">{{ q.codigo }}</div>
+            <h2 class="h6">{{ q.nombre }}</h2>
+            <div class="numero-grande">{{ q.stockKg | number: '1.1-1' }} kg</div>
+            <div class="text-muted mb-2">{{ q.stockGalones | number: '1.1-1' }} galones</div>
+            <div class="mb-2"><span class="semaforo" [class]="q.estado"></span>{{ textoEstado(q.estado) }}</div>
+            <table class="table table-sm mb-2">
+              <tbody>
+                <tr>
+                  <td>Alcanza para</td>
+                  <td class="text-end">
+                    @if (q.diasCobertura !== null) {
+                      {{ q.diasCobertura | number: '1.0-0' }} días
+                    } @else {
+                      Sin consumo
+                    }
+                  </td>
+                </tr>
+                <tr><td>Consumo por día</td><td class="text-end">{{ q.consumoDiarioKg | number: '1.1-1' }} kg</td></tr>
+                <tr><td>Punto de pedido</td><td class="text-end">{{ q.puntoPedidoKg | number: '1.1-1' }} kg</td></tr>
+                <tr><td>Stock mínimo</td><td class="text-end">{{ q.stockMinimoKg | number: '1.1-1' }} kg</td></tr>
+                <tr><td>Ingresado</td><td class="text-end">{{ q.ingresadoKg | number: '1.1-1' }} kg</td></tr>
+                <tr><td>Consumido</td><td class="text-end">{{ q.consumidoKg | number: '1.1-1' }} kg</td></tr>
+              </tbody>
+            </table>
+            <div class="small text-muted mb-1">Consumo por turno</div>
+            <div class="progress" style="height: 22px">
+              <div class="progress-bar bg-info text-dark" [style.width.%]="porcentaje(q.consumoManana, q)">M {{ porcentaje(q.consumoManana, q) }}%</div>
+              <div class="progress-bar bg-primary" [style.width.%]="porcentaje(q.consumoTarde, q)">T {{ porcentaje(q.consumoTarde, q) }}%</div>
+              <div class="progress-bar bg-dark" [style.width.%]="porcentaje(q.consumoNoche, q)">N {{ porcentaje(q.consumoNoche, q) }}%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+<div class="row g-4">
+  @if (veIngresos) {
+  <div class="col-lg-6">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h5 mb-0">Últimos ingresos</h2>
+      <a routerLink="/ingresos">Ver todos</a>
+    </div>
+    <table class="table table-striped table-sm align-middle bg-white">
+      <thead class="table-dark">
+        <tr><th>Fecha</th><th>Guía</th><th>Registró</th><th class="text-end">Galones</th><th class="text-end">Kg</th></tr>
+      </thead>
+      <tbody>
+        @for (i of ingresos(); track i.idIngreso) {
+          <tr>
+            <td>{{ i.fechaHora | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ i.numeroGuia }}</td>
+            <td>{{ i.usuario }}</td>
+            <td class="text-end">{{ i.totalGalones }}</td>
+            <td class="text-end">{{ i.totalKg | number: '1.1-1' }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="text-center text-muted">No hay ingresos</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+
+  <div class="col-lg-6">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h5 mb-0">Últimos consumos</h2>
+      <a routerLink="/consumos">Ver todos</a>
+    </div>
+    <table class="table table-striped table-sm align-middle bg-white">
+      <thead class="table-dark">
+        <tr><th>Fecha</th><th>Turno</th><th>Químico</th><th>Operario</th><th class="text-end">Kg</th></tr>
+      </thead>
+      <tbody>
+        @for (c of consumos(); track c.idConsumo) {
+          <tr>
+            <td>{{ c.fechaHora | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ nombreTurno(c.turno) }}</td>
+            <td>{{ c.quimico }}</td>
+            <td>{{ c.operario }}</td>
+            <td class="text-end">{{ c.kg | number: '1.1-1' }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="text-center text-muted">No hay consumos</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

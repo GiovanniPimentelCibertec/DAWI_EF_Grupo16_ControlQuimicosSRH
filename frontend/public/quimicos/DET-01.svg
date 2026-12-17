@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">
+  <rect width="240" height="200" fill="#f1f3f5"/>
+  <rect x="98" y="18" width="44" height="18" rx="4" fill="#343a40"/>
+  <rect x="150" y="30" width="34" height="12" rx="6" fill="#198754"/>
+  <path d="M70 40 h100 a14 14 0 0 1 14 14 v112 a14 14 0 0 1 -14 14 h-100 a14 14 0 0 1 -14 -14 v-112 a14 14 0 0 1 14 -14 z" fill="#198754"/>
+  <rect x="68" y="78" width="104" height="66" rx="4" fill="#ffffff"/>
+  <text x="120" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#212529">DETERGENTE</text>
+  <text x="120" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#495057">Determatic BR-20</text>
+</svg>

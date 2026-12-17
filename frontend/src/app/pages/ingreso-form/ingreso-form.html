@@ -1,0 +1,54 @@
+<div style="max-width: 860px">
+  <h1 class="h3 mb-3">{{ titulo() }}</h1>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  <form (ngSubmit)="guardar()" class="bg-white border rounded p-4">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label" for="numeroGuia">Número de guía</label>
+        <input id="numeroGuia" class="form-control" name="numeroGuia" maxlength="20" [(ngModel)]="numeroGuia">
+      </div>
+      <div class="col-md-8 mb-3">
+        <label class="form-label" for="observacion">Observación</label>
+        <input id="observacion" class="form-control" name="observacion" maxlength="200" [(ngModel)]="observacion">
+      </div>
+    </div>
+
+    <table class="table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Químico</th>
+          <th class="text-end">Kg por galón</th>
+          <th style="width: 160px">Galones recibidos</th>
+          <th class="text-end">Kg que ingresan</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (fila of filas(); track fila.quimico.idQuimico) {
+          <tr>
+            <td>{{ fila.quimico.nombre }}</td>
+            <td class="text-end">{{ fila.quimico.kgPorGalon | number: '1.1-1' }}</td>
+            <td>
+              <input type="number" min="0" step="1" class="form-control" [name]="'galones' + fila.quimico.idQuimico"
+                     [(ngModel)]="fila.galones" placeholder="0">
+            </td>
+            <td class="text-end fw-bold">{{ kg(fila) | number: '1.1-1' }}</td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr class="table-light">
+          <th colspan="2">Total</th>
+          <th>{{ totalGalones() }} galones</th>
+          <th></th>
+        </tr>
+      </tfoot>
+    </table>
+
+    <button type="submit" class="btn btn-success" [disabled]="guardando()">Guardar</button>
+    <a class="btn btn-secondary ms-2" routerLink="/ingresos">Cancelar</a>
+  </form>
+</div>

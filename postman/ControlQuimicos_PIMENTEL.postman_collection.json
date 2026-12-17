@@ -1,0 +1,1056 @@
+{
+  "info": {
+    "name": "Control de Quimicos SRH - PIMENTEL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "idQuimico",
+      "value": "5"
+    },
+    {
+      "key": "idIngreso",
+      "value": "2"
+    },
+    {
+      "key": "idConsumo",
+      "value": "349"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Login",
+      "item": [
+        {
+          "name": "Login correcto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"sistemas\",\n  \"password\": \"Sistemas2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Login perfil operativo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"lavanderia\",\n  \"password\": \"Lavanderia2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Login con clave incorrecta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"sistemas\",\n  \"password\": \"otra\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Login con campos vacios",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"\",\n  \"password\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Consulta sin iniciar sesion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/quimicos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "quimicos"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Quimicos",
+      "item": [
+        {
+          "name": "Listar quimicos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/quimicos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "quimicos"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "sistemas",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Sistemas2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar quimico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/quimicos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "quimicos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"SUA-01\",\n  \"nombre\": \"Suavizante\",\n  \"marca\": \"Neodeter\",\n  \"litrosPorGalon\": 20,\n  \"kgPorGalon\": 20.5,\n  \"stockMinimoKg\": 10,\n  \"leadTimeDias\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "sistemas",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Sistemas2026",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"idQuimico\", pm.response.json().idQuimico);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar quimico con datos invalidos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/quimicos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "quimicos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"\",\n  \"nombre\": \"Suavizante\",\n  \"marca\": \"Neodeter\",\n  \"litrosPorGalon\": 0,\n  \"kgPorGalon\": 20.5,\n  \"stockMinimoKg\": 10,\n  \"leadTimeDias\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "sistemas",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Sistemas2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar quimico",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/quimicos/{{idQuimico}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "quimicos",
+                "{{idQuimico}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"SUA-01\",\n  \"nombre\": \"Suavizante Soft\",\n  \"marca\": \"Neodeter\",\n  \"litrosPorGalon\": 20,\n  \"kgPorGalon\": 20.5,\n  \"stockMinimoKg\": 12,\n  \"leadTimeDias\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "sistemas",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Sistemas2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar quimico",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/quimicos/{{idQuimico}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "quimicos",
+                "{{idQuimico}}"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "sistemas",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Sistemas2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar quimico con movimientos",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/quimicos/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "quimicos",
+                "1"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "sistemas",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Sistemas2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar quimico sin permiso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/quimicos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "quimicos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"SUA-01\",\n  \"nombre\": \"Suavizante\",\n  \"marca\": \"Neodeter\",\n  \"litrosPorGalon\": 20,\n  \"kgPorGalon\": 20.5,\n  \"stockMinimoKg\": 10,\n  \"leadTimeDias\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "logistica",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Logistica2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Ingresos",
+      "item": [
+        {
+          "name": "Listar ingresos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/ingresos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ingresos"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "logistica",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Logistica2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar ingreso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/ingresos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ingresos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroGuia\": \"G001-000502\",\n  \"observacion\": \"Reposicion\",\n  \"detalles\": [\n    {\n      \"idQuimico\": 4,\n      \"galones\": 3\n    },\n    {\n      \"idQuimico\": 3,\n      \"galones\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "logistica",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Logistica2026",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"idIngreso\", pm.response.json().idIngreso);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Corregir ingreso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/ingresos/{{idIngreso}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ingresos",
+                "{{idIngreso}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroGuia\": \"G001-000502\",\n  \"observacion\": \"Corregido\",\n  \"detalles\": [\n    {\n      \"idQuimico\": 4,\n      \"galones\": 4\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "logistica",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Logistica2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar ingreso",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/ingresos/{{idIngreso}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ingresos",
+                "{{idIngreso}}"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "logistica",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Logistica2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar ingreso sin permiso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/ingresos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ingresos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroGuia\": \"G001-000502\",\n  \"observacion\": \"Reposicion\",\n  \"detalles\": [\n    {\n      \"idQuimico\": 4,\n      \"galones\": 3\n    },\n    {\n      \"idQuimico\": 3,\n      \"galones\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "planta",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Planta2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Consumos",
+      "item": [
+        {
+          "name": "Listar consumos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/consumos?idQuimico=4",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "consumos"
+              ],
+              "query": [
+                {
+                  "key": "idQuimico",
+                  "value": "4"
+                }
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "planta",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Planta2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar operario por DNI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/operarios/dni/40112233",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "operarios",
+                "dni",
+                "40112233"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "lavanderia",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Lavanderia2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar consumo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/consumos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "consumos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"40112233\",\n  \"idQuimico\": 4,\n  \"kg\": 2.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "lavanderia",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Lavanderia2026",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"idConsumo\", pm.response.json().idConsumo);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar consumo mayor al stock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/consumos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "consumos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"40112233\",\n  \"idQuimico\": 3,\n  \"kg\": 900\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "lavanderia",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Lavanderia2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Corregir consumo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/consumos/{{idConsumo}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "consumos",
+                "{{idConsumo}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kg\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "planta",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Planta2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar consumo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/consumos/{{idConsumo}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "consumos",
+                "{{idConsumo}}"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "planta",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Planta2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Panel",
+      "item": [
+        {
+          "name": "Resumen del panel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/panel",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "panel"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "planta",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Planta2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Historial",
+      "item": [
+        {
+          "name": "Listar historial",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/historial",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "historial"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "planta",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Planta2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar historial sin permiso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/historial",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "historial"
+              ]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "lavanderia",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Lavanderia2026",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+.semaforo {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.semaforo.VERDE {
+  background-color: #198754;
+}
+
+.semaforo.AMARILLO {
+  background-color: #ffc107;
+}
+
+.semaforo.ROJO {
+  background-color: #dc3545;
+}
+
+.tarjeta-quimico {
+  border-left: 6px solid #adb5bd;
+}
+
+.tarjeta-quimico.VERDE {
+  border-left-color: #198754;
+}
+
+.tarjeta-quimico.AMARILLO {
+  border-left-color: #ffc107;
+}
+
+.tarjeta-quimico.ROJO {
+  border-left-color: #dc3545;
+}
+
+.numero-grande {
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.foto-quimico {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 8px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.foto-quimico-grande {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  max-height: 320px;
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 12px;
+}
+
+.tarjeta-elegir:hover:not(:disabled) {
+  border-color: #198754;
+  box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.25) !important;
+}
+
+.tarjeta-elegir:disabled {
+  opacity: 0.5;
+}
+
+.tanque.VERDE,
+.cobertura-fila.VERDE {
+  --nivel: #198754;
+}
+
+.tanque.AMARILLO,
+.cobertura-fila.AMARILLO {
+  --nivel: #e0a800;
+}
+
+.tanque.ROJO,
+.cobertura-fila.ROJO {
+  --nivel: #dc3545;
+}
+
+.tanque-vaso {
+  position: relative;
+  width: 130px;
+  height: 230px;
+  margin: 14px auto;
+  border: 3px solid #212529;
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  background-color: #e9ecef;
+  overflow: hidden;
+}
+
+.tanque-liquido {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--nivel);
+  opacity: 0.85;
+  transition: height 0.6s ease;
+}
+
+.tanque-marca {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed #212529;
+  text-align: left;
+}
+
+.tanque-marca.derecha {
+  text-align: right;
+}
+
+.tanque-marca span {
+  position: relative;
+  top: -20px;
+  padding: 0 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.cobertura-plazo {
+  width: 240px;
+}
+
+.cobertura-eje {
+  position: relative;
+  height: 22px;
+  margin-left: 260px;
+  margin-right: 190px;
+  border-bottom: 1px solid #dee2e6;
+  color: #6c757d;
+  font-size: 0.8rem;
+}
+
+.cobertura-eje span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.cobertura-fila {
+  display: grid;
+  grid-template-columns: 260px 1fr 190px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.cobertura-fila > div:last-child {
+  padding-left: 14px;
+}
+
+.cobertura-pista {
+  position: relative;
+  height: 32px;
+  background-color: #eef1f3;
+}
+
+.cobertura-barra {
+  height: 100%;
+  min-width: 64px;
+  padding-right: 8px;
+  background-color: var(--nivel);
+  color: #ffffff;
+  font-weight: 600;
+  text-align: right;
+  line-height: 32px;
+  white-space: nowrap;
+  transition: width 0.4s;
+}
+
+.cobertura-vacia {
+  padding-left: 8px;
+  color: #6c757d;
+  line-height: 32px;
+}
+
+.cobertura-linea {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  border-left: 3px solid #212529;
+}
+
+@media (max-width: 991px) {
+  .cobertura-eje {
+    display: none;
+  }
+
+  .cobertura-fila {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .cobertura-fila > div:last-child {
+    padding-left: 0;
+  }
+}
+
+.leyenda-estado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 10px 14px;
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+.tarjeta-estado {
+  border-top: 8px solid #adb5bd;
+}
+
+.tarjeta-estado.VERDE {
+  border-top-color: #198754;
+}
+
+.tarjeta-estado.AMARILLO {
+  border-top-color: #ffc107;
+}
+
+.tarjeta-estado.ROJO {
+  border-top-color: #dc3545;
+}
+
+.etiqueta-estado {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.etiqueta-estado.VERDE {
+  background-color: #198754;
+  color: #ffffff;
+}
+
+.etiqueta-estado.AMARILLO {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.etiqueta-estado.ROJO {
+  background-color: #dc3545;
+  color: #ffffff;
+}
+
+.foto-quimico-chica {
+  height: 120px;
+}

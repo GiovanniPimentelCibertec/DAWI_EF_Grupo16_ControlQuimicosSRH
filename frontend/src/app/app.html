@@ -1,0 +1,31 @@
+@if (sesion.usuario(); as usuario) {
+  <nav class="navbar navbar-expand navbar-dark bg-success mb-4">
+    <div class="container">
+      <a class="navbar-brand" [routerLink]="sesion.tieneRol('OPERATIVO') ? '/operativo' : '/panel'">Químicos SRH</a>
+      <div class="navbar-nav me-auto">
+        @if (sesion.tieneRol('OPERATIVO')) {
+          <a class="nav-link" routerLink="/operativo" routerLinkActive="active">Panel operativo</a>
+          <a class="nav-link" routerLink="/panel" routerLinkActive="active">Panel</a>
+          <a class="nav-link" routerLink="/consumos" routerLinkActive="active">Consumos</a>
+        } @else {
+          <a class="nav-link" routerLink="/panel" routerLinkActive="active">Panel</a>
+          <a class="nav-link" routerLink="/operativo" routerLinkActive="active">Panel operativo</a>
+          <a class="nav-link" routerLink="/ingresos" routerLinkActive="active">Ingresos</a>
+          <a class="nav-link" routerLink="/consumos" routerLinkActive="active">Consumos</a>
+          <a class="nav-link" routerLink="/quimicos" routerLinkActive="active">Químicos</a>
+          <a class="nav-link" routerLink="/historial" routerLinkActive="active">Historial</a>
+        }
+        @if (sesion.tieneRol('SISTEMAS')) {
+          <a class="nav-link" routerLink="/operarios" routerLinkActive="active">Operarios</a>
+          <a class="nav-link" routerLink="/usuarios" routerLinkActive="active">Usuarios</a>
+        }
+      </div>
+      <span class="navbar-text text-white me-3">{{ usuario.nombres }} ({{ nombreRol(usuario.rol) }})</span>
+      <button class="btn btn-sm btn-outline-light" (click)="salir()">Salir</button>
+    </div>
+  </nav>
+}
+
+<main class="container pb-5">
+  <router-outlet />
+</main>

@@ -1,0 +1,85 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Ingresos de químicos</h1>
+  @if (sesion.tieneRol('LOGISTICA', 'SISTEMAS')) {
+    <a class="btn btn-success" routerLink="/ingresos/nuevo">+ Nuevo ingreso</a>
+  }
+</div>
+
+@if (porEliminar(); as x) {
+  <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2">
+    <span class="me-auto">¿Eliminar el ingreso con guía {{ x.numeroGuia }}? El stock se descuenta.</span>
+    <button type="button" class="btn btn-danger btn-sm" (click)="eliminar()">Sí, eliminar</button>
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="porEliminar.set(null)">No</button>
+  </div>
+}
+@if (mensaje()) {
+  <div class="alert alert-success">{{ mensaje() }}</div>
+}
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<p class="text-muted mb-2">Galones recibidos de cada químico por guía. Debajo, en pequeño, los kilos que sumaron al stock.</p>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle bg-white">
+    <thead class="table-dark">
+      <tr>
+        <th>Código</th>
+        <th>Fecha</th>
+        <th>Guía</th>
+        <th>Registró</th>
+        @for (p of productos(); track p.idQuimico) {
+          <th class="text-end">{{ p.nombre }}</th>
+        }
+        <th>Observación</th>
+        @if (sesion.tieneRol('LOGISTICA', 'SISTEMAS')) {
+          <th>Acciones</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (i of ingresos(); track i.idIngreso) {
+        <tr>
+          <td class="text-nowrap fw-semibold">{{ i.idIngreso | codigo: 'ING' }}</td>
+          <td class="text-nowrap">{{ i.fechaHora | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td class="text-nowrap">{{ i.numeroGuia }}</td>
+          <td>{{ i.usuario }}</td>
+          @for (p of productos(); track p.idQuimico) {
+            <td class="text-end">
+              @if (detalleDe(i, p.idQuimico); as d) {
+                <div class="fw-bold text-nowrap">{{ d.galones }} gal</div>
+                <div class="small text-muted text-nowrap">{{ d.kg | number: '1.1-1' }} kg</div>
+              } @else {
+                <span class="text-muted">0</span>
+              }
+            </td>
+          }
+          <td class="small text-muted">{{ i.observacion }}</td>
+          @if (sesion.tieneRol('LOGISTICA', 'SISTEMAS')) {
+            <td class="text-nowrap">
+              <a class="btn btn-sm btn-warning" [routerLink]="['/ingresos/editar', i.idIngreso]">Editar</a>
+              <button class="btn btn-sm btn-danger ms-1" (click)="porEliminar.set(i)">Eliminar</button>
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr><td colspan="6" class="text-center text-muted">No hay ingresos registrados</td></tr>
+      }
+    </tbody>
+    @if (ingresos().length) {
+      <tfoot>
+        <tr class="table-light">
+          <th colspan="4">Galones recibidos por químico</th>
+          @for (p of productos(); track p.idQuimico) {
+            <th class="text-end text-nowrap">{{ p.galones }} gal</th>
+          }
+          <th></th>
+          @if (sesion.tieneRol('LOGISTICA', 'SISTEMAS')) {
+            <th></th>
+          }
+        </tr>
+      </tfoot>
+    }
+  </table>
+</div>

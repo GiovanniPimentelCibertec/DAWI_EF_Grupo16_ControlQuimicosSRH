@@ -1,0 +1,27 @@
+CONTROL DE QUÍMICOS SRH - CÓMO EJECUTAR
+
+1. Base de datos (SQL Server Express, puerto 1434)
+   sqlcmd -S ".\SQLEXPRESS" -E -C -f 65001 -b -i database\BD_QUIMICOS_SRH.sql
+
+2. Backend (Spring Boot, puerto 8080)
+   Abrir la carpeta backend en IntelliJ y ejecutar QuimicosApplication
+   o desde la carpeta backend: mvnw spring-boot:run
+
+3. Frontend (Angular, puerto 4200)
+   Desde la carpeta frontend:
+   npm install
+   npm start
+   Abrir http://localhost:4200
+
+4. Usuarios de prueba
+   Ver database\usuarios_de_prueba.txt
+
+5. Pruebas
+   JUnit: desde backend ejecutar mvnw test
+   Postman: importar postman\ControlQuimicos_PIMENTEL.postman_collection.json
+   Swagger: con el backend levantado abrir http://localhost:8080/swagger-ui.html
+
+6. Importante
+   Los datos de prueba se generan con fechas de los últimos 30 dias.
+   Volver a ejecutar el script de base de datos el mismo día de las capturas,
+   del video y de la sustentación para que el panel muestre los datos completos.

@@ -1,0 +1,13 @@
+Usuarios de prueba del sistema (solo para desarrollo local)
+
+Usuario     Clave           Rol
+sistemas    Sistemas2026    SISTEMAS
+logistica   Logistica2026   LOGISTICA
+planta      Planta2026      PLANTA
+lavanderia  Lavanderia2026  OPERATIVO
+
+Operarios de lavanderia (panel operativo, ingresan con DNI)
+40112233    Luis Quispe Mamani
+41223344    Pedro Huaman Flores
+42334455    Jorge Salazar Rojas
+72613276    Giovanni Pimentel Lugo

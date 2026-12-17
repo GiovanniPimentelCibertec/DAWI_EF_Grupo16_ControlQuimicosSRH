@@ -1,0 +1,58 @@
+<div style="max-width: 760px">
+  <h1 class="h3 mb-3">{{ titulo() }}</h1>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="bg-white border rounded p-4">
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <label class="form-label" for="codigo">Código</label>
+        <input id="codigo" class="form-control" formControlName="codigo" maxlength="10" [class.is-invalid]="invalido('codigo')">
+        <div class="invalid-feedback">Ingrese el código</div>
+      </div>
+      <div class="col-md-9 mb-3">
+        <label class="form-label" for="nombre">Nombre</label>
+        <input id="nombre" class="form-control" formControlName="nombre" maxlength="80" [class.is-invalid]="invalido('nombre')">
+        <div class="invalid-feedback">Ingrese el nombre</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="marca">Marca</label>
+        <input id="marca" class="form-control" formControlName="marca" maxlength="50" [class.is-invalid]="invalido('marca')">
+        <div class="invalid-feedback">Ingrese la marca</div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label" for="litrosPorGalon">Litros por galón</label>
+        <input id="litrosPorGalon" type="number" step="0.01" class="form-control" formControlName="litrosPorGalon" [class.is-invalid]="invalido('litrosPorGalon')">
+        <div class="invalid-feedback">Debe ser mayor a cero</div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label" for="kgPorGalon">Kg por galón</label>
+        <input id="kgPorGalon" type="number" step="0.1" class="form-control" formControlName="kgPorGalon" [class.is-invalid]="invalido('kgPorGalon')">
+        <div class="invalid-feedback">Debe ser mayor a cero</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label" for="stockMinimoKg">Stock mínimo (kg)</label>
+        <input id="stockMinimoKg" type="number" step="0.1" class="form-control" formControlName="stockMinimoKg" [class.is-invalid]="invalido('stockMinimoKg')">
+        <div class="invalid-feedback">No puede ser negativo</div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label" for="leadTimeDias">Lead time (días)</label>
+        <input id="leadTimeDias" type="number" class="form-control" formControlName="leadTimeDias" [class.is-invalid]="invalido('leadTimeDias')">
+        <div class="invalid-feedback">Entre 1 y 90 días</div>
+      </div>
+    </div>
+
+    <p class="text-muted small">El stock no se escribe aquí. Sube con los ingresos y baja con los consumos.</p>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a class="btn btn-secondary ms-2" routerLink="/quimicos">Cancelar</a>
+  </form>
+</div>

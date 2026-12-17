@@ -1,0 +1,62 @@
+<h1 class="h3 mb-3">Operarios de lavandería</h1>
+
+@if (porEliminar(); as x) {
+  <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2">
+    <span class="me-auto">¿Eliminar al operario {{ x.nombres }}?</span>
+    <button type="button" class="btn btn-danger btn-sm" (click)="eliminar()">Sí, eliminar</button>
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="porEliminar.set(null)">No</button>
+  </div>
+}
+@if (mensaje()) {
+  <div class="alert alert-success">{{ mensaje() }}</div>
+}
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="bg-white border rounded p-3">
+      <h2 class="h5">{{ idEnEdicion() ? 'Editar operario' : 'Nuevo operario' }}</h2>
+      <div class="mb-3">
+        <label class="form-label" for="dni">DNI</label>
+        <input id="dni" class="form-control" formControlName="dni" maxlength="8" [class.is-invalid]="invalido('dni')">
+        <div class="invalid-feedback">El DNI debe tener 8 dígitos</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="nombres">Nombres</label>
+        <input id="nombres" class="form-control" formControlName="nombres" maxlength="100" [class.is-invalid]="invalido('nombres')">
+        <div class="invalid-feedback">Ingrese los nombres</div>
+      </div>
+      <div class="form-check mb-3">
+        <input id="activo" type="checkbox" class="form-check-input" formControlName="activo">
+        <label class="form-check-label" for="activo">Activo</label>
+      </div>
+      <button type="submit" class="btn btn-success">Guardar</button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="limpiar()">Limpiar</button>
+    </form>
+  </div>
+
+  <div class="col-lg-8">
+    <table class="table table-striped table-hover align-middle bg-white">
+      <thead class="table-dark">
+        <tr><th>DNI</th><th>Nombres</th><th>Estado</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        @for (o of operarios(); track o.idOperario) {
+          <tr>
+            <td>{{ o.dni }}</td>
+            <td>{{ o.nombres }}</td>
+            <td>{{ o.activo ? 'Activo' : 'Inactivo' }}</td>
+            <td class="text-nowrap">
+              <button class="btn btn-sm btn-warning" (click)="editar(o)">Editar</button>
+              <button class="btn btn-sm btn-danger ms-1" (click)="porEliminar.set(o)">Eliminar</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="text-center text-muted">No hay operarios registrados</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
