@@ -4,7 +4,7 @@ Proyecto final de Desarrollo de Aplicaciones Web I. Cibertec, ciclo V, sección 
 
 Integrantes:
 
-- Jan Giovanni Pimentel Lugo
+- Jan Giovanni Pimentel Lugo (i202336917)
 - Julio Antonio Blas Durand (i202409823)
 
 Docente: Franklin Cappa
